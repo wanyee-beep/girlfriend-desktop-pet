@@ -1,0 +1,29 @@
+node_modules/
+dist/
+dist-electron/
+release/
+build/
+coverage/
+.cache/
+.vite/
+
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+.env
+.env.*
+!.env.example
+
+*.tsbuildinfo
+electron-builder.env
+
+# 隐私:本人授权照片原图,绝不入库
+IMG_7554.HEIC
+
+# 本地工作区数据
+.workbuddy/
+
+# 真人形象素材:授权范围待定前不入库(决定公开后删除本行)
+assets/character/v2/

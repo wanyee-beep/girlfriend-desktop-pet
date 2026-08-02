@@ -1,0 +1,340 @@
+:root {
+  background: transparent;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.pet-stage {
+  --pet-scale: 1;
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: end center;
+  overflow: hidden;
+  background: transparent;
+}
+
+.speech-bubble {
+  position: absolute;
+  z-index: 2;
+  top: calc(8px * var(--pet-scale));
+  left: 50%;
+  width: min(calc(210px * var(--pet-scale)), calc(100% - 16px));
+  min-height: calc(48px * var(--pet-scale));
+  max-height: calc(94px * var(--pet-scale));
+  padding: calc(11px * var(--pet-scale)) calc(32px * var(--pet-scale)) calc(11px * var(--pet-scale)) calc(14px * var(--pet-scale));
+  overflow: hidden;
+  color: #5b3543;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: calc(13px * var(--pet-scale));
+  line-height: 1.45;
+  background: rgb(255 249 251 / 96%);
+  border: 1px solid rgb(235 177 197 / 90%);
+  border-radius: calc(15px * var(--pet-scale));
+  box-shadow: 0 4px 14px rgb(125 66 86 / 18%);
+  transform: translateX(-50%);
+}
+
+.speech-bubble::after {
+  position: absolute;
+  bottom: calc(-6px * var(--pet-scale));
+  left: 50%;
+  width: calc(11px * var(--pet-scale));
+  height: calc(11px * var(--pet-scale));
+  content: "";
+  background: rgb(255 249 251 / 96%);
+  border-right: 1px solid rgb(235 177 197 / 90%);
+  border-bottom: 1px solid rgb(235 177 197 / 90%);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.speech-bubble p {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.speech-bubble__close {
+  position: absolute;
+  top: calc(5px * var(--pet-scale));
+  right: calc(7px * var(--pet-scale));
+  width: calc(24px * var(--pet-scale));
+  height: calc(24px * var(--pet-scale));
+  padding: 0;
+  color: #9b6678;
+  font: inherit;
+  font-size: calc(18px * var(--pet-scale));
+  line-height: calc(22px * var(--pet-scale));
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+}
+
+.speech-bubble__close:hover {
+  background: rgb(235 177 197 / 24%);
+}
+
+.speech-bubble__close:focus-visible {
+  outline: 2px solid #cf7d99;
+  outline-offset: 1px;
+}
+
+.pet-character {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: calc(280px * var(--pet-scale));
+  height: calc(280px * var(--pet-scale));
+  max-width: none;
+  object-fit: contain;
+  object-position: center bottom;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.pet-character.is-dragging {
+  cursor: grabbing;
+}
+
+html[data-view="settings"],
+html[data-view="settings"] body,
+html[data-view="settings"] #root {
+  overflow: auto;
+  color: #4e3340;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #fff8fb;
+}
+
+.settings-page {
+  width: min(100%, 520px);
+  min-height: 100%;
+  padding: 30px 28px 26px;
+  margin: 0 auto;
+}
+
+.settings-header {
+  margin-bottom: 22px;
+}
+
+.settings-header h1 {
+  margin: 2px 0 6px;
+  color: #3f2733;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.settings-header p {
+  margin: 0;
+  color: #876574;
+  font-size: 13px;
+}
+
+.settings-header .settings-eyebrow {
+  color: #c45d84;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.settings-section {
+  padding: 17px 18px;
+  margin-bottom: 14px;
+  background: #fff;
+  border: 1px solid #f0dce4;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgb(109 63 80 / 7%);
+}
+
+.settings-section h2 {
+  margin: 0 0 12px;
+  color: #583747;
+  font-size: 15px;
+}
+
+.settings-field {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  color: #694756;
+  font-size: 13px;
+}
+
+.settings-field--inline,
+.settings-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.settings-field input,
+.settings-field select {
+  min-width: 0;
+  height: 34px;
+  padding: 0 10px;
+  color: #4e3340;
+  font: inherit;
+  background: #fffafd;
+  border: 1px solid #dfc8d2;
+  border-radius: 8px;
+}
+
+.settings-field input:focus-visible,
+.settings-field select:focus-visible,
+.button:focus-visible {
+  outline: 2px solid #d87298;
+  outline-offset: 2px;
+}
+
+.settings-field input:disabled {
+  color: #a88e99;
+  background: #f5eff2;
+}
+
+.settings-toggle {
+  min-height: 38px;
+  color: #694756;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.settings-toggle input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #cf668d;
+}
+
+.settings-number {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.settings-number input {
+  width: 88px;
+}
+
+.settings-hint {
+  margin: 5px 0 0;
+  color: #987b88;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 5px;
+}
+
+.reminder-form {
+  display: grid;
+  gap: 10px;
+}
+
+.reminder-form__submit {
+  justify-self: flex-start;
+  margin-top: 4px;
+}
+
+.reminder-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.reminder-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid #f0dce4;
+}
+
+.reminder-item strong {
+  color: #a64e71;
+  font-size: 14px;
+}
+
+.reminder-item p,
+.reminder-item small {
+  display: block;
+  margin: 3px 0 0;
+  color: #694756;
+  font-size: 12px;
+}
+
+.reminder-item small {
+  color: #987b88;
+}
+
+.reminder-item__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reminder-delete {
+  padding: 4px 6px;
+  color: #aa4e6f;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+}
+
+.reminder-delete:hover {
+  background: #fff0f5;
+}
+
+.button {
+  min-height: 38px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 9px;
+}
+
+.button--secondary {
+  color: #795362;
+  background: #fff;
+  border-color: #dfc8d2;
+}
+
+.button--primary {
+  color: #fff;
+  background: #c95f87;
+}
+
+.button:hover {
+  filter: brightness(0.97);
+}

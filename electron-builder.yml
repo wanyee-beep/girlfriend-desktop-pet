@@ -1,0 +1,29 @@
+appId: com.local.girlfriend-desktop-pet
+productName: 女朋友桌宠
+directories:
+  output: release
+  buildResources: assets/icons
+files:
+  - dist/**
+  - dist-electron/**
+  - package.json
+  - '!**/*.map'
+  - '!**/{test,tests,coverage}/**'
+  - '!**/.cache/**'
+  - '!IMG_7554.HEIC'
+extraResources:
+  - from: assets/character/placeholder/pet-placeholder.svg
+    to: assets/character/placeholder/pet-placeholder.svg
+asar: true
+artifactName: '${productName}-${version}-${arch}.${ext}'
+mac:
+  category: public.app-category.entertainment
+  target:
+    - target: dmg
+      arch:
+        - arm64
+    - target: zip
+      arch:
+        - arm64
+dmg:
+  title: '${productName} ${version}'
